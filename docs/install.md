@@ -38,11 +38,11 @@ Add this repository as a plugin (Cursor **Settings → Plugins**, via Git URL or
 
 ## Host toolchain
 
-Installing the plugin needs no PHP toolchain. Enforcement does. The pin is **PHP 8.4** (`"php": "^8.4"`). Current stable on 2026-09-30 is **PHP 8.5.11**. A repo on 8.4 must not use 8.5-only syntax; PHPStan `phpVersion: 80400` is what rejects it.
+Installing the plugin needs no PHP toolchain. Enforcement does. The pin is **PHP 8.4** (`"php": "^8.4"`). Current stable on 2026-12-03 is **PHP 8.6.0**. A repo on 8.4 must not use 8.5- or 8.6-only syntax; PHPStan `phpVersion: 80400` is what rejects it.
 
 | Tool | Used for | If missing |
 |------|----------|------------|
-| PHP 8.4+ | running the tools; 8.5.11 is current stable | no toolchain |
+| PHP 8.4.27+ | running the tools; 8.4.27 fixed two critical RCE bugs; 8.6.0 is current stable | no toolchain |
 | `vendor/bin/php-cs-fixer` | `@PER-CS` plus `declare_strict_types`; the format-on-save hook | hook no-ops; style is not enforced |
 | `vendor/bin/phpstan` | level 8, `phpVersion: 80400` | type errors are not enforced |
 | `vendor/bin/phpunit` | the `testing` reference | tests are not run |

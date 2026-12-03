@@ -10,6 +10,7 @@ Deterministic backstop: `vendor/bin/phpstan analyse` at level 8 with `phpVersion
 - Exceptions
 - Language forms on the 8.4 pin
 - Newer in PHP 8.5 (hints)
+- Newer in PHP 8.6 (hints)
 
 ## Types that PHPStan level 8 does not prove
 
@@ -68,9 +69,23 @@ Not required while `composer.json` says `^8.4` and `phpVersion` is `80400`; PHPS
 
 The backtick operator, an alias of `shell_exec`, is deprecated in 8.5. Do not add new ones. Do not use features from an unreleased PHP version.
 
+## Newer in PHP 8.6 (hints)
+
+PHP 8.6.0 was released on 19 Nov 2026. Not required while `composer.json` allows 8.4 or 8.5. Source for the table and the deprecations: <https://www.php.net/releases/8.6/en.php>.
+
+| Idiom (8.6) | Supersedes |
+|---|---|
+| partial function application, `f(?, $fixed)` | a closure that only forwards its arguments |
+| `clamp($value, $min, $max)` | `max($min, min($max, $value))` |
+| a default value on a `readonly` property | a constructor that only assigns a constant |
+| the `SortDirection` enum | `SORT_*` integer flags for a sort order |
+| `\Time\Duration` | an `int` or `float` of seconds whose unit lives in the name |
+
+Code that must run on 8.6 drops what 8.6 deprecates: `return` inside `finally`, returning a value from `__construct()` or `__destruct()`, the aliases `is_integer()`, `is_long()`, `is_double()` and `doubleval()`, `spl_object_hash()` (use `spl_object_id()`), the third argument of `define()`, and the `mb_ereg*()` functions (use PCRE with `u`).
+
 ## Sources
 
 - PHPStan rule levels and config — <https://phpstan.org/user-guide/rule-levels>, <https://phpstan.org/config-reference>
 - PHP manual: type declarations, comparison, `never`, exceptions, exception classes — linked inline above
-- PHP 8.3, 8.4, and 8.5 release pages — <https://www.php.net/releases/8.3/en.php>, <https://www.php.net/releases/8.4/en.php>, <https://www.php.net/releases/8.5/en.php>
+- PHP 8.3, 8.4, 8.5, and 8.6 release pages — <https://www.php.net/releases/8.3/en.php>, <https://www.php.net/releases/8.4/en.php>, <https://www.php.net/releases/8.5/en.php>, <https://www.php.net/releases/8.6/en.php> (8.6 checked 2026-12-03)
 - PHP manual: `in_array`, `array_search`, `switch`, `json_decode`, `BackedEnum::from` and `tryFrom`, `Override` — linked inline above

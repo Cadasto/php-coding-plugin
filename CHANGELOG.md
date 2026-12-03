@@ -9,6 +9,14 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ## [Unreleased]
 
+### Added
+- Skills: `idioms.md` gains `## Newer in PHP 8.6 (hints)` with the 8.6 idioms and deprecations.
+- Skills: `security.md` requires PHP 8.4.27 or later (CVE-2026-109618, CVE-2026-109619) and notes the PHP 8.6 session defaults.
+
+### Changed
+- Docs: current stable is PHP 8.6.0 (was 8.5.11); 8.5 and 8.6 features are hints on the 8.4 pin, in `README.md`, `AGENTS.md`, `docs/install.md`, the index, the agent and the Cursor rule `rules/php-context.mdc`.
+- Skills: library references note the latest releases on 2026-12-03 (Guzzle 8.6.2, Monolog 3.13.0, OpenTelemetry api 1.13.0 and sdk 1.18.0, Slim 4.16.0, Symfony 8.2) beside the tags their rules were read at.
+
 ## [0.2.1] - 2026-10-27
 
 ### Added

@@ -24,7 +24,7 @@ This file targets **Monolog 3** (`"php": ">=8.1"`, `psr/log: ^2.0 || ^3.0`, [rel
 
 ## Sources
 
-- Monolog 3.12.1 manual (`doc/` at the tag): usage, handlers, formatters, processors. <https://github.com/Seldaek/monolog/tree/3.12.1/doc>
+- Monolog 3.12.1 manual (`doc/` at the tag; rules read at 3.12.1, and 3.13.0 is latest on 2026-12-03 per [Packagist](https://packagist.org/packages/monolog/monolog)): usage, handlers, formatters, processors. <https://github.com/Seldaek/monolog/tree/3.12.1/doc>
 - Monolog source at 3.12.1: `Logger`, `LogRecord`, `FingersCrossedHandler`, `BufferHandler`, `RedactingFormatter`, `NormalizerFormatter`, `LineFormatter`, `TestHandler`. <https://github.com/Seldaek/monolog/tree/3.12.1/src/Monolog>
 - Monolog UPGRADE (3.0) and CHANGELOG. <https://github.com/Seldaek/monolog/blob/3.12.1/UPGRADE.md>, <https://github.com/Seldaek/monolog/blob/3.12.1/CHANGELOG.md>
 - PHPStan `ReadOnlyPropertyAssignRule` (level 3) at 2.2.16. <https://github.com/phpstan/phpstan-src/blob/2.2.16/src/Rules/Properties/ReadOnlyPropertyAssignRule.php>

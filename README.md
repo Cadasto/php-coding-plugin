@@ -2,7 +2,7 @@
 
 An AI plugin by **Cadasto B.V.** that teaches AI coding assistants **idiomatic PHP**: the PER Coding Style rules a fixer does not settle, types, exceptions, PHP 8.4 idioms, PHPUnit, security, the PSR interfaces, and the libraries most PHP services lean on (Guzzle, Monolog, OpenTelemetry, Slim, and standalone Symfony components). It ships one skill with reference files, a slash command, a reviewer agent, session-start and format-on-save hooks, and a Cursor rule. It targets **both Claude Code and Cursor** from a single shared component set.
 
-The language pin is **PHP 8.4**. Current stable, checked 2026-09-30, is **PHP 8.5.11**, so features that need 8.5 are hints. Laravel framework code is out of scope; [Laravel Boost](https://github.com/laravel/boost) covers it.
+The language pin is **PHP 8.4**. Current stable, checked 2026-12-03, is **PHP 8.6.0**, so features that need 8.5 or 8.6 are hints. Laravel framework code is out of scope; [Laravel Boost](https://github.com/laravel/boost) covers it.
 
 ## Install
 
@@ -17,7 +17,7 @@ Or load a local working copy for one session: `claude --plugin-dir /path/to/php-
 
 **Cursor**: add this repository as a plugin (Settings → Plugins). See [`docs/install.md`](docs/install.md).
 
-**Prerequisites** — the plugin installs without a PHP toolchain. Enforcement expects **PHP 8.4+** (8.5 is current stable), plus `php-cs-fixer`, PHPStan, and PHPUnit on the project. Rector is optional and off by default. See [Host toolchain](docs/install.md#host-toolchain).
+**Prerequisites** — the plugin installs without a PHP toolchain. Enforcement expects **PHP 8.4+** (8.6 is current stable; use 8.4.27 or later, which fixed two critical remote code execution bugs), plus `php-cs-fixer`, PHPStan, and PHPUnit on the project. Rector is optional and off by default. See [Host toolchain](docs/install.md#host-toolchain).
 
 ## Component surface
 

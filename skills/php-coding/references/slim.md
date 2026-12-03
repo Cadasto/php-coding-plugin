@@ -4,7 +4,7 @@ Read when: `composer.json` requires `slim/slim` or `php-di/slim-bridge`, or code
 
 Deterministic backstop: none. `vendor/bin/phpstan analyse` at level 8 accepts any order of `$app->add()` calls, any flags passed to `addErrorMiddleware()`, and route closures in any strategy's shape.
 
-Targets **Slim 4**. Its `php` constraint runs to `~8.5.0`, so it installs on the 8.4 pin (<https://github.com/slimphp/Slim/releases>). Do not target an unreleased Slim 5 development branch. Slim is built on PSR-7, PSR-15, PSR-17, and PSR-11, and those contract rules (immutable `with*()`, streams, factories, service locator) are in `psr.md`. Monolog setup is in `monolog.md`.
+Targets **Slim 4**. Its `php` constraint runs to `~8.6.0` from 4.16.0, so it installs on the 8.4 pin (<https://github.com/slimphp/Slim/releases>). Do not target an unreleased Slim 5 development branch. Slim is built on PSR-7, PSR-15, PSR-17, and PSR-11, and those contract rules (immutable `with*()`, streams, factories, service locator) are in `psr.md`. Monolog setup is in `monolog.md`.
 
 ## Rules
 
@@ -34,7 +34,7 @@ Targets **Slim 4**. Its `php` constraint runs to `~8.5.0`, so it installs on the
 ## Sources
 
 - Slim 4 docs: middleware, error handling, body parsing, routing middleware, current route, routing, response, DI, upgrade, web servers. <https://www.slimframework.com/docs/v4/> (raw text read from `slimphp/Slim-Website` `gh-pages` at `193ec4f`, 2026-09-30)
-- Slim 4.15.3 release and source (latest on 2026-09-30; Slim 5 had no release): <https://github.com/slimphp/Slim/releases/tag/4.15.3>, <https://github.com/slimphp/Slim/tree/4.15.3/Slim>
+- Slim 4.15.3 release and source (rules read at this tag on 2026-09-30; 4.16.0 is latest on 2026-12-03 and Slim 5 still has no release, per [Packagist](https://packagist.org/packages/slim/slim)): <https://github.com/slimphp/Slim/releases/tag/4.15.3>, <https://github.com/slimphp/Slim/tree/4.15.3/Slim>
 - PHP-DI Slim bridge 3.4.1: <https://php-di.org/doc/frameworks/slim.html>, <https://github.com/PHP-DI/Slim-Bridge/blob/3.4.1/README.md>
 - `Closure::bindTo`: <https://www.php.net/manual/en/closure.bindto.php>
 - PSR-17 `createResponse()` default: <https://www.php-fig.org/psr/psr-17/>
