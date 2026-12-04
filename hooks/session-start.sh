@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SessionStart (Claude Code) / sessionStart (Cursor) hook: print one PHP-standards context
 # line when a PHP workspace is detected, naming the php-coding references that match
-# composer.json. Always exits 0.
+# composer.json, laravel.md included for a Laravel app. Always exits 0.
 #
 # Claude Code runs the hook in its current directory and reads plain stdout.
 # Cursor runs a plugin hook from the plugin install and reads additional_context
@@ -37,6 +37,7 @@ library_refs() {
   grep -q '"monolog/monolog"' composer.json && refs="$refs monolog.md"
   grep -q '"open-telemetry/' composer.json && refs="$refs opentelemetry.md"
   grep -q '"slim/slim"' composer.json && refs="$refs slim.md"
+  grep -qE '"laravel/(framework|pint)"' composer.json && refs="$refs laravel.md"
   grep -oE '"symfony/[a-z0-9-]+"' composer.json 2>/dev/null | grep -qv '"symfony/polyfill' \
     && refs="$refs symfony-components.md"
   printf '%s' "${refs# }"
@@ -44,14 +45,15 @@ library_refs() {
 
 if is_php_workspace; then
   if [ -n "$cursor" ]; then
-    line="› PHP workspace detected: php-coding standards apply (PHP 8.4 pin, PER Coding Style 3.1, php-cs-fixer @PER-CS, PHPStan level 8). Open /php-coding and read the reference each change maps to."
+    root="${CURSOR_PLUGIN_ROOT%/}"
+    line="› PHP workspace detected: php-coding standards apply (PHP 8.4 pin, PER Coding Style 3.1, php-cs-fixer @PER-CS, PHPStan level 8). Read ${root}/skills/php-coding/SKILL.md (or open /php-coding), then the reference each change maps to; a subagent brief passes that path."
   else
     line="› PHP workspace detected: php-coding standards apply (PHP 8.4 pin, PER Coding Style 3.1, php-cs-fixer @PER-CS, PHPStan level 8). Load the php-coding skill and read the reference each change maps to."
   fi
   refs="$(library_refs)"
   [ -n "$refs" ] && line="$line composer.json also maps to: $refs."
   if [ -f composer.json ] && grep -q '"laravel/framework"' composer.json; then
-    line="$line Laravel framework code belongs to Laravel Boost."
+    line="$line Framework idioms belong to Laravel Boost; the project's Pint, Larastan, and test framework win over these defaults."
   fi
   if [ -n "$cursor" ]; then
     # One JSON string: escape backslashes and double quotes.

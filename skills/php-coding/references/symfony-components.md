@@ -4,11 +4,11 @@ Read when: `composer.json` requires `symfony/console`, `symfony/process`, `symfo
 
 Deterministic backstop: `vendor/bin/phpstan analyse` fails on the APIs Symfony 8.0 removed (`Application::add()`, `Request::get()`). No rule below fails it; each one is run-time behavior.
 
-This file targets **Symfony 8.1**; 8.2, released in November 2026, keeps the same `php >= 8.4.1` requirement, and these rules have not yet been re-read against it. The components require `php >= 8.4.1`, so a machine on PHP 8.4.0 cannot install them. The 7.4 LTS line (PHP 8.2+, bug fixes until November 2028) behaves the same unless a bullet says otherwise (<https://symfony.com/releases>). For PSR-6, PSR-14, and PSR-20 semantics, see `psr.md`. For `DateTimeImmutable` in general, see `idioms.md`.
+This file targets **Symfony 8.1** and **8.2**; the 8.2 UPGRADE notes and component changelogs were checked against these rules on 2026-12-04, and 8.2 keeps the `php >= 8.4.1` requirement. The components require `php >= 8.4.1`, so a machine on PHP 8.4.0 cannot install them. The 7.4 LTS line (PHP 8.2+, bug fixes until November 2028) behaves the same unless a bullet says otherwise (<https://symfony.com/releases>). For PSR-6, PSR-14, and PSR-20 semantics, see `psr.md`. For `DateTimeImmutable` in general, see `idioms.md`.
 
 ## Console
 
-- **Return the exit code that names the outcome.** `Command::SUCCESS` (0), `Command::FAILURE` (1), or `Command::INVALID` (2) for incorrect usage such as a bad option or a missing argument (<https://symfony.com/doc/current/console.html>).
+- **Return the exit code that names the outcome.** `Command::SUCCESS` (0), `Command::FAILURE` (1), or `Command::INVALID` (2) for incorrect usage such as a bad option or a missing argument (<https://symfony.com/doc/current/console.html>). From 8.2, an application stopped by a signal exits with 128 plus the signal number (143 for `SIGTERM`), not 0, so a systemd unit that does not handle `SIGTERM` ends `failed`: handle the signal, add `SuccessExitStatus=143`, or set the exit code in a `ConsoleEvents::SIGNAL` listener (<https://github.com/symfony/symfony/blob/v8.2.0/UPGRADE-8.2.md>).
 - **An invokable command's `__invoke()` returns `int`.** No interface lets PHPStan check this. On 8.x `InvokableCommand` throws `TypeError` for any other value. On 7.4 it triggers a deprecation and returns 0, so a failed `void` command reports success (<https://github.com/symfony/symfony/blob/v8.1.8/src/Symfony/Component/Console/Command/InvokableCommand.php>, <https://github.com/symfony/symfony/blob/v7.4.20/src/Symfony/Component/Console/Command/InvokableCommand.php>).
 - **Write through `$output` or `SymfonyStyle`, never `echo`.** `--quiet` and `--silent` work because `Output::write()` returns without printing, and `echo` skips that path (<https://symfony.com/doc/current/console/verbosity.html>).
 - **Errors go to stderr.** Use `$io->getErrorStyle()` so piped stdout carries only the result. It writes to stdout anyway when the output is not a `ConsoleOutputInterface` (<https://symfony.com/doc/current/console/style.html>).
@@ -64,4 +64,5 @@ Fetched 2026-09-30. Several `components/` URLs now redirect, and the targets are
 - Cache: <https://symfony.com/doc/current/cache.html>, <https://symfony.com/doc/current/cache/adapters/filesystem_adapter.html>
 - Dotenv: <https://github.com/symfony/dotenv>, <https://symfony.com/doc/current/configuration.html>
 - Component source at v8.1.8 (and v7.4.20 for Console): <https://github.com/symfony/symfony/tree/v8.1.8/src/Symfony/Component>
+- 8.2 upgrade notes (checked 2026-12-04): <https://github.com/symfony/symfony/blob/v8.2.0/UPGRADE-8.2.md>
 - 8.0 removals: <https://github.com/symfony/symfony/blob/v8.1.8/src/Symfony/Component/Console/CHANGELOG.md>, <https://github.com/symfony/symfony/blob/v8.1.8/src/Symfony/Component/HttpFoundation/CHANGELOG.md>

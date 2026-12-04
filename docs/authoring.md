@@ -29,7 +29,7 @@ The index description is the only always-on text, so it carries the trigger word
 - If a model can ship the wrong form with a green run, the rule belongs in a reference, with a citation to a primary source: the PER or PSR text, the PHP manual, the library's own docs, or its source at a release tag.
 - If neither is true, leave it out. No generic advice, and no second prose style guide.
 - Keep time-sensitive wording out of rules. A "checked" date belongs in `## Sources` or in AGENTS.md, not in an instruction.
-- In scope: framework-neutral PHP, the PSR interfaces, Guzzle, Monolog, OpenTelemetry, Slim, and standalone Symfony components. Out of scope: Laravel framework code (Laravel Boost), full-stack Symfony configuration (bundles, `config/packages`, Doctrine), WordPress, Drupal, and Pest.
+- In scope: framework-neutral PHP, the PSR interfaces, Guzzle, Monolog, OpenTelemetry, Slim, and standalone Symfony components. Out of scope: Laravel framework idioms (Laravel Boost; `laravel.md` covers only where Laravel's tooling wins), full-stack Symfony configuration (bundles, `config/packages`, Doctrine), WordPress, Drupal, and writing Pest tests.
 
 ## The rule test
 

@@ -14,12 +14,13 @@ This Cursor rule mirrors the `php-coding` skill index. Load the `php-coding` ski
 | The change touches | Run | Read |
 |---|---|---|
 | formatting, naming, PER layout | `vendor/bin/php-cs-fixer fix --dry-run --diff` | `style.md` |
-| types, comparisons, exceptions, enums, `readonly`, 8.4, 8.5 and 8.6 features | `vendor/bin/phpstan analyse` | `idioms.md` |
+| types, `@phpstan-ignore` and the baseline, comparisons, exceptions, enums, `readonly`, 8.4, 8.5 and 8.6 features | `vendor/bin/phpstan analyse` | `idioms.md` |
 | tests | `vendor/bin/phpunit` | `testing.md` |
 | a public API other packages use | `vendor/bin/roave-backward-compatibility-check` | `compatibility.md` |
 | SQL, output escaping, passwords, tokens, `unserialize`, shell, input paths or URLs | `composer audit` | `security.md` |
 | a PSR interface such as `ServerRequestInterface`, `MiddlewareInterface`, `LoggerInterface`, `ContainerInterface`, `ClientInterface`, `ClockInterface` | `vendor/bin/phpstan analyse` | `psr.md` |
 | Guzzle, Monolog, OpenTelemetry, Slim, Symfony components | none | `guzzle.md`, `monolog.md`, `opentelemetry.md`, `slim.md`, `symfony-components.md` |
+| a Laravel app (`laravel/framework`, `pint.json`, Larastan, Pest) | `vendor/bin/pint --test` | `laravel.md` |
 | lint config | none | the `php-lint-setup` skill |
 
 If a workflow already owns the review seat, that reviewer reads the references. Do not dispatch `php-reviewer` beside it.

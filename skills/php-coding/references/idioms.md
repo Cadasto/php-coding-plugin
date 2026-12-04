@@ -1,6 +1,6 @@
 # Idioms — types, exceptions, and language forms on the 8.4 pin
 
-Read when: a diff adds or changes a type, `mixed`, a union, `never`, an array shape, a generic, a comparison, `in_array()` or `array_search()`, `json_decode()` or `json_encode()`, a `throw` or `catch`, an enum or its `from()`, `readonly`, a date, constructor promotion, `match` or `switch`, `#[\Override]`, or a PHP 8.4 or 8.5 feature.
+Read when: a diff adds or changes a type, `mixed`, a `@phpstan-ignore` comment or the PHPStan baseline, a union, `never`, an array shape, a generic, a comparison, `in_array()` or `array_search()`, `json_decode()` or `json_encode()`, a `throw` or `catch`, an enum or its `from()`, `readonly`, a date, constructor promotion, `match` or `switch`, `#[\Override]`, or a PHP 8.4 or 8.5 feature.
 
 Deterministic backstop: `vendor/bin/phpstan analyse` at level 8 with `phpVersion: 80400`. Levels are cumulative. PHPStan does not check exception handling at all.
 
@@ -22,6 +22,7 @@ Level 8 already fails missing typehints, wrong argument and return types, a meth
 - **`never` when the function does not return.** A function that always throws or exits is [`never`](https://www.php.net/manual/en/language.types.never.php), not `void`. Level 8 accepts `void` there.
 - **No `mixed` to silence the analyzer.** Only level 9 restricts an explicit `mixed`. At level 8 it type-checks at the boundary and then goes dark. Write the real union or class.
 - **An array that is a record has a shape.** `array{id: int, name: string}` for a record, `list<T>` for a list. A bare `array` proves nothing ([PHPDoc types](https://phpstan.org/writing-php-code/phpdoc-types)). Put the shape in `@param` or `@return` next to the native `array`.
+- **Ignore one error by its identifier, with a reason, and never grow the baseline to pass.** Write `// @phpstan-ignore argument.type (why it is safe)`. `@phpstan-ignore-line` and `@phpstan-ignore-next-line` hide every error on the line and take no reason ([ignoring errors](https://phpstan.org/user-guide/ignoring-errors)); the reference `phpstan.neon` sets `reportIgnoresWithoutComments: true`, so PHPStan fails both. A baseline holds the errors that existed before it, and regenerating it to hide a new one grows it with errors that have no line numbers and no comments; "the life goal of a baseline file is to not exist" ([baseline](https://phpstan.org/user-guide/baseline)). Fix the new error, or ignore it in place.
 - **A function that hands the caller's type back is generic.** `@template T`, then `@param T` and `@return T`. Returning `mixed` drops the type ([PHPDoc basics](https://phpstan.org/writing-php-code/phpdocs-basics)).
 
 ## Exceptions
@@ -81,11 +82,12 @@ PHP 8.6.0 was released on 19 Nov 2026. Not required while `composer.json` allows
 | the `SortDirection` enum | `SORT_*` integer flags for a sort order |
 | `\Time\Duration` | an `int` or `float` of seconds whose unit lives in the name |
 
-Code that must run on 8.6 drops what 8.6 deprecates: `return` inside `finally`, returning a value from `__construct()` or `__destruct()`, the aliases `is_integer()`, `is_long()`, `is_double()` and `doubleval()`, `spl_object_hash()` (use `spl_object_id()`), the third argument of `define()`, and the `mb_ereg*()` functions (use PCRE with `u`).
+Code that must run on 8.6 drops what 8.6 deprecates: `return` inside `finally`, returning a value from `__construct()` or `__destruct()`, the aliases `is_integer()`, `is_long()`, `is_double()` and `doubleval()`, `spl_object_hash()` (use `spl_object_id()`), the third argument of `define()`, the `mb_ereg*()` functions (use PCRE with `u`), `strcoll()` and `SORT_LOCALE_STRING` (use `Collator`), `is_a()` and `is_subclass_of()` given a class-name string while `$allow_string` is `false`, an object passed to `array_walk()` or `http_build_query()`, `let` or `is` as a class or function name, and a session save handler without `create_sid()` and `validateId()` ([UPGRADING](https://github.com/php/php-src/blob/php-8.6.0/UPGRADING)).
 
 ## Sources
 
 - PHPStan rule levels and config — <https://phpstan.org/user-guide/rule-levels>, <https://phpstan.org/config-reference>
+- PHPStan ignoring errors and the baseline (checked 2026-12-04) — <https://phpstan.org/user-guide/ignoring-errors>, <https://phpstan.org/user-guide/baseline>
 - PHP manual: type declarations, comparison, `never`, exceptions, exception classes — linked inline above
 - PHP 8.3, 8.4, 8.5, and 8.6 release pages — <https://www.php.net/releases/8.3/en.php>, <https://www.php.net/releases/8.4/en.php>, <https://www.php.net/releases/8.5/en.php>, <https://www.php.net/releases/8.6/en.php> (8.6 checked 2026-12-03)
 - PHP manual: `in_array`, `array_search`, `switch`, `json_decode`, `BackedEnum::from` and `tryFrom`, `Override` — linked inline above
