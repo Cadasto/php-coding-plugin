@@ -6,7 +6,7 @@ description: This skill should be used whenever a task writes, reviews, edits, r
 # php-coding — PHP standards index
 
 - **Deterministic beats prose.** Whatever php-cs-fixer, PHPStan, PHPUnit, or `composer audit` fails the build for, run the tool. The references hold only what a green run can still ship, each with its source.
-- **The pin is PHP 8.4.** Features that need 8.5 are hints until `composer.json` requires them.
+- **The pin is PHP 8.4.** Features that need 8.5 or 8.6 are hints until `composer.json` requires them.
 
 ## Route the change
 
@@ -15,7 +15,7 @@ Map every concern the change touches to a row below. Read each mapped reference 
 | The change touches | Run | Read |
 |---|---|---|
 | layout, naming, line length, side effects in a declaring file, `switch` or closure or array formatting | `vendor/bin/php-cs-fixer fix --dry-run --diff` | [style.md](references/style.md) |
-| a type, `mixed`, a union, `never`, an array shape, a generic, `==`, `in_array()`, `json_decode()`, `throw` or `catch`, an enum or its `from()`, `readonly`, a date, `match` or `switch`, `#[\Override]`, an 8.4 or 8.5 feature | `vendor/bin/phpstan analyse` | [idioms.md](references/idioms.md) |
+| a type, `mixed`, a union, `never`, an array shape, a generic, `==`, `in_array()`, `json_decode()`, `throw` or `catch`, an enum or its `from()`, `readonly`, a date, `match` or `switch`, `#[\Override]`, an 8.4, 8.5 or 8.6 feature | `vendor/bin/phpstan analyse` | [idioms.md](references/idioms.md) |
 | a test, a data provider, a coverage attribute, a fixture, a mock or stub, a guard that rejects input | `vendor/bin/phpunit` | [testing.md](references/testing.md) |
 | a public or protected class, interface, method signature, property, or constant that other packages use | `vendor/bin/roave-backward-compatibility-check` | [compatibility.md](references/compatibility.md) |
 | SQL, HTML output, passwords, tokens, `unserialize`, shell commands, file paths or URLs from input, XML, sessions | `composer audit` | [security.md](references/security.md) |

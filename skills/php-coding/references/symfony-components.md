@@ -4,7 +4,7 @@ Read when: `composer.json` requires `symfony/console`, `symfony/process`, `symfo
 
 Deterministic backstop: `vendor/bin/phpstan analyse` fails on the APIs Symfony 8.0 removed (`Application::add()`, `Request::get()`). No rule below fails it; each one is run-time behavior.
 
-This file targets **Symfony 8.1**. Its components require `php >= 8.4.1`, so a machine on PHP 8.4.0 cannot install them. The 7.4 LTS line (PHP 8.2+, bug fixes until November 2028) behaves the same unless a bullet says otherwise (<https://symfony.com/releases>). For PSR-6, PSR-14, and PSR-20 semantics, see `psr.md`. For `DateTimeImmutable` in general, see `idioms.md`.
+This file targets **Symfony 8.1**; 8.2, released in November 2026, keeps the same `php >= 8.4.1` requirement, and these rules have not yet been re-read against it. The components require `php >= 8.4.1`, so a machine on PHP 8.4.0 cannot install them. The 7.4 LTS line (PHP 8.2+, bug fixes until November 2028) behaves the same unless a bullet says otherwise (<https://symfony.com/releases>). For PSR-6, PSR-14, and PSR-20 semantics, see `psr.md`. For `DateTimeImmutable` in general, see `idioms.md`.
 
 ## Console
 
@@ -55,6 +55,7 @@ This file targets **Symfony 8.1**. Its components require `php >= 8.4.1`, so a m
 Fetched 2026-09-30. Several `components/` URLs now redirect, and the targets are cited here.
 
 - Symfony releases (8.1 stable, 7.4 LTS, PHP requirements): <https://symfony.com/releases>
+- Symfony 8.2.0 and its `php >= 8.4.1` requirement, checked 2026-12-03: <https://packagist.org/packages/symfony/console>
 - Console: <https://symfony.com/doc/current/console.html>, <https://symfony.com/doc/current/console/verbosity.html>, <https://symfony.com/doc/current/console/style.html>
 - Process: <https://symfony.com/doc/current/components/process.html>
 - Yaml: <https://symfony.com/doc/current/components/yaml.html>

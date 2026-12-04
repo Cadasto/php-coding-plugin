@@ -9,6 +9,7 @@ declare(strict_types=1);
  * `@PER-CS` is the alias for the newest PER ruleset the fixer ships. Checked
  * 2026-09-30 against the docs and against php-cs-fixer 3.95.27
  * (`describe @PER-CS` prints `@PER-CS3x0`, PER Coding Style 3.0).
+ * Re-checked 2026-12-03: php-cs-fixer 3.95.33 still ships no PER 3.1 set.
  * `@PER-CS3.0` is deprecated. https://cs.symfony.com/doc/ruleSets/PER-CS.html
  * PER Coding Style 3.1 (tagged 2026-08-13) is the current standard; the fixer
  * has no 3.1 set yet. https://github.com/php-fig/per-coding-style/blob/3.1.0/migration-3.1.md

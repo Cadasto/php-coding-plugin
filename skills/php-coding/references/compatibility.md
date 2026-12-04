@@ -18,7 +18,7 @@ The table-level rules below come from Symfony's backward compatibility promise, 
 
 ## Sources
 
-- Roave BackwardCompatibilityCheck README (8.22.0 on 2026-09-30) — <https://github.com/Roave/BackwardCompatibilityCheck>
+- Roave BackwardCompatibilityCheck README (8.22.0 on 2026-09-30; 8.27.0 on 2026-12-03 requires PHP `~8.4.0 || ~8.5.0`) — <https://github.com/Roave/BackwardCompatibilityCheck>
 - Semantic Versioning 2.0.0, items 4 and 8 — <https://semver.org/spec/v2.0.0.html>
 - PHP manual, named arguments — <https://www.php.net/manual/en/functions.arguments.php>
 - Symfony backward compatibility promise — <https://symfony.com/doc/current/contributing/code/bc.html>

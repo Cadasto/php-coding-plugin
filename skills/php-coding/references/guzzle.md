@@ -50,7 +50,7 @@ $client = new Client([
 
 ## Sources
 
-- Guzzle 8.2.0 manual (`docs/` at the tag): request options, exceptions, middleware, handlers, quick start, testing. <https://github.com/guzzle/guzzle/tree/8.2.0/docs>
+- Guzzle 8.2.0 manual (`docs/` at the tag; rules read at 8.2.0, and 8.6.2 and 7.17.2 are latest on 2026-12-03 per [Packagist](https://packagist.org/packages/guzzlehttp/guzzle)): request options, exceptions, middleware, handlers, quick start, testing. <https://github.com/guzzle/guzzle/tree/8.2.0/docs>
 - Guzzle 7 to 8 upgrade guide. <https://github.com/guzzle/guzzle/blob/8.2.0/UPGRADING.md>
 - `Client::sendRequest`, `HandlerStack::create`, `RetryMiddleware` source at 8.2.0. <https://github.com/guzzle/guzzle/tree/8.2.0/src>
 - Guzzle releases. <https://github.com/guzzle/guzzle/releases>
