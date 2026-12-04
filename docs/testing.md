@@ -4,7 +4,7 @@ This is a content repository: JSON manifests, Markdown components, two shell hoo
 
 ## Validation
 
-- **Manifest / component validation** — `./scripts/validate.sh` (also run by CI): both `plugin.json` manifests, dual-host parity, declared paths, kebab-case names, hook JSON, and frontmatter (`name` equals the directory or filename, agents declare `tools:` and not `allowed-tools:`, descriptions fit 1,024 characters). It also checks that every `php-coding` reference is linked from the index, that the Cursor rule names every reference, and that the Cursor rule and agents name only references that exist. If Python 3 is missing the wrapper warns and exits 0. CI installs Python 3 and runs `python3 scripts/validate.py` directly.
+- **Manifest / component validation** — `./scripts/validate.sh` (also run by CI): both `plugin.json` manifests, dual-host parity, declared paths, kebab-case names, hook JSON, and frontmatter (`name` equals the directory or filename, agents declare `tools:` and not `allowed-tools:`, descriptions fit 1,024 characters). It also checks that every `php-coding` reference is linked from the index, that the Cursor rule names every reference, that the Cursor rule and agents name only references that exist, and that each `/php-lint-setup` config block equals its top-level `references/` file apart from that file's leading doc comment. If Python 3 is missing the wrapper warns and exits 0. CI installs Python 3 and runs `python3 scripts/validate.py` directly.
 - **Official validator** — `claude plugin validate .` checks the manifest and the hook config. Fix its warnings as well as its errors. CI does not run it. It does not catch an unquoted `: ` in frontmatter; only `scripts/validate.py` does.
 - **Reference config** — in a scratch project, copy `references/php-cs-fixer.php` to `.php-cs-fixer.php` and `references/phpstan.neon` to `phpstan.neon`, then run `vendor/bin/php-cs-fixer fix --dry-run --diff` and `vendor/bin/phpstan analyse`. Rector, only if you opted in: `vendor/bin/rector process --dry-run --config=rector.php`, then the fixer again.
 
@@ -54,6 +54,6 @@ Load a working copy (see [install.md](install.md)), then:
 - **`php-reviewer`** — a review request loads `php-coding`, reads the references the diff maps to, returns severity-ranked findings, and does not edit or spawn agents.
 - **`/php-lint-setup`** — writes the reference config and does not overwrite an existing file unprompted.
 - **Cursor rule** — open a `.php` file and confirm `php-context.mdc` attaches.
-- **Cursor hooks** — in a PHP workspace other than this repo, confirm the session-start line reaches the agent as `additional_context` (it names `/php-coding`) and a `.php` edit is reformatted. Both hooks run in the plugin install and read the project from `CURSOR_PROJECT_DIR`.
+- **Cursor hooks** — in a PHP workspace other than this repo, confirm the session-start line reaches the agent as `additional_context` (it names `/php-coding` and the index's `SKILL.md` path in the plugin install) and a `.php` edit is reformatted. Both hooks run in the plugin install and read the project from `CURSOR_PROJECT_DIR`.
 
 After editing content, reinstall or restart the session.

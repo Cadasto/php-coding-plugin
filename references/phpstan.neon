@@ -1,6 +1,7 @@
 parameters:
     level: 8
     phpVersion: 80400
+    reportIgnoresWithoutComments: true
     paths:
         - src
         - tests

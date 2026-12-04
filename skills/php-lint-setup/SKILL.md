@@ -13,10 +13,11 @@ Write the plugin's reference config so the repo's tools match the skills. Single
 
 ## Steps
 
-1. **Do not overwrite an existing config.** If `$ROOT/.php-cs-fixer.php`, `$ROOT/.php-cs-fixer.dist.php`, `$ROOT/phpstan.neon`, or `$ROOT/phpstan.neon.dist` exists, show how it differs and ask before changing it.
-2. **Write** `$ROOT/.php-cs-fixer.php` and `$ROOT/phpstan.neon` from the blocks below. If `src/` or `tests/` is missing, drop that path rather than inventing it. If `composer.json` has a `php` constraint higher than `^8.4`, keep it and set `phpVersion` to that minor (`80500` for 8.5). Do not lower a constraint.
-3. **Rector stays off.** Write `$ROOT/rector.php` only when the user asked for Rector. It is not part of the default check.
-4. **Report the commands:** `vendor/bin/php-cs-fixer fix --dry-run --diff`, `vendor/bin/phpstan analyse`, `vendor/bin/phpunit`, and `composer dump-autoload --optimize --strict-psr`. Suggest Composer dev requirements `friendsofphp/php-cs-fixer`, `phpstan/phpstan` `^2`, `phpunit/phpunit` `^12.5`, and `phpstan/phpstan-phpunit` with `phpstan/extension-installer` (which loads the extension without editing `phpstan.neon`), and `"php": "^8.4"` when `composer.json` has no PHP constraint yet. For a package other code depends on, also suggest `roave/backward-compatibility-check` (see the php-coding `compatibility.md` reference). If `phpunit.xml` exists, suggest `requireCoverageMetadata="true"`, `beStrictAboutCoverageMetadata="true"`, and `failOnRisky="true"` (see the php-coding `testing.md` reference).
+1. **In a Laravel app, Pint owns style.** If `composer.json` requires `laravel/framework` or `laravel/pint`, or `$ROOT/pint.json` exists, do not write `.php-cs-fixer.php`; say that `vendor/bin/pint --test` is the style check. For PHPStan, keep an existing config with its Larastan include and level, or suggest `larastan/larastan` rather than the block below. See the php-coding `laravel.md` reference.
+2. **Do not overwrite an existing config.** If `$ROOT/.php-cs-fixer.php`, `$ROOT/.php-cs-fixer.dist.php`, `$ROOT/phpstan.neon`, or `$ROOT/phpstan.neon.dist` exists, show how it differs and ask before changing it.
+3. **Write** `$ROOT/.php-cs-fixer.php` and `$ROOT/phpstan.neon` from the blocks below. If `src/` or `tests/` is missing, drop that path rather than inventing it. If `composer.json` has a `php` constraint higher than `^8.4`, keep it and set `phpVersion` to that minor (`80500` for 8.5). Do not lower a constraint.
+4. **Rector stays off.** Write `$ROOT/rector.php` only when the user asked for Rector. It is not part of the default check.
+5. **Report the commands:** `vendor/bin/php-cs-fixer fix --dry-run --diff`, `vendor/bin/phpstan analyse`, `vendor/bin/phpunit`, and `composer dump-autoload --optimize --strict-psr`. Suggest Composer dev requirements `friendsofphp/php-cs-fixer`, `phpstan/phpstan` `^2.1.41` (for `reportIgnoresWithoutComments`), `phpunit/phpunit` `^12.5`, and `phpstan/phpstan-phpunit` with `phpstan/extension-installer` (which loads the extension without editing `phpstan.neon`), and `"php": "^8.4"` when `composer.json` has no PHP constraint yet. For a package other code depends on, also suggest `roave/backward-compatibility-check` (see the php-coding `compatibility.md` reference). If `phpunit.xml` exists, suggest `requireCoverageMetadata="true"`, `beStrictAboutCoverageMetadata="true"`, `failOnRisky="true"`, and `failOnPhpunitDeprecation="true"` (see the php-coding `testing.md` reference).
 
 After Rector, if it was asked for, run php-cs-fixer again. Rector's PHP 8.4 set can strip `new` parentheses that `@PER-CS` puts back. The fixer wins. Do not enable Rector prepared sets (`deadCode`, `codeQuality`, `codingStyle`) in the written file; the template-repo turned the first two on, and a coding-style set can disagree with `@PER-CS`.
 
@@ -45,16 +46,17 @@ return (new Config())
     ->setFinder($finder);
 ```
 
-php-cs-fixer has no language-version key. The pin lives in `phpstan.neon`.
+php-cs-fixer has no language-version key. The pin lives in `phpstan.neon`. php-cs-fixer 3.95.33 supports syntax up to PHP 8.5 and exits non-zero on a PHP 8.6 runtime unless the config calls `setUnsupportedPhpVersionAllowed(true)` ([`FixCommand.php`](https://github.com/PHP-CS-Fixer/PHP-CS-Fixer/blob/v3.95.33/src/Console/Command/FixCommand.php)), and `roave/backward-compatibility-check` 8.27.0 installs only on 8.4 or 8.5; run both on the pinned PHP, not on 8.6.
 
 ## `phpstan.neon`
 
-Mirrors `references/phpstan.neon`. Level 8 is the template-repo level. `80400` is PHP 8.4 (<https://phpstan.org/config-reference>). Leave `treatPhpDocTypesAsCertain` unset (default `true`); the template-repo sets `false`, which relaxes checks.
+Mirrors `references/phpstan.neon`. Level 8 is the template-repo level. `80400` is PHP 8.4 (<https://phpstan.org/config-reference>). `reportIgnoresWithoutComments` (PHPStan 2.1.41) fails a `@phpstan-ignore` that has no reason in parentheses and disallows `@phpstan-ignore-line` and `@phpstan-ignore-next-line`, which hide every error on the line (<https://phpstan.org/user-guide/ignoring-errors>); on an existing repo, `vendor/bin/phpstan analyse --fix` (2.3.5) converts those comments. Leave `treatPhpDocTypesAsCertain` unset (default `true`); the template-repo sets `false`, which relaxes checks.
 
 ```neon
 parameters:
     level: 8
     phpVersion: 80400
+    reportIgnoresWithoutComments: true
     paths:
         - src
         - tests

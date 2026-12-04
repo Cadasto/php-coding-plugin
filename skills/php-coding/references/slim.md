@@ -17,6 +17,8 @@ Targets **Slim 4**. Its `php` constraint runs to `~8.6.0` from 4.16.0, so it ins
   $app->addErrorMiddleware($displayErrorDetails, true, true, $logger); // outermost, runs first
   ```
 
+- **CSRF middleware runs before `MethodOverrideMiddleware`, so add it after.** Up to 4.16.0, a cross-site `POST` carrying `_METHOD=GET` (or `HEAD`, `OPTIONS`) was rewritten to a safe method before a CSRF check that skips safe methods ran, which bypassed the check. Require `slim/slim` `^4.16.1`, which ignores overrides to safe methods, and `slim/csrf` `^1.5.2` (<https://github.com/slimphp/Slim/security/advisories/GHSA-w62v-rcw8-mxvw>).
+
 - **Middleware that reads `RouteContext` is added before `addRoutingMiddleware()`.** Only then has routing run when it executes (<https://www.slimframework.com/docs/v4/cookbook/retrieving-current-route.html>). `RouteContext::fromRequest()` throws `RuntimeException` before routing has completed ([source](https://github.com/slimphp/Slim/blob/4.15.3/Slim/Routing/RouteContext.php)).
 - **`displayErrorDetails` is `false` in production.** The docs say the first argument of `addErrorMiddleware()` should be false in production, yet every example passes `true` (<https://www.slimframework.com/docs/v4/middleware/error-handling.html>). Read it from configuration, not a literal.
 - **Pass the app's PSR-3 logger as the fourth argument.** With `logErrors` on and no logger, `ErrorHandler` falls back to `Slim\Logger`, which writes through `error_log()` ([ErrorHandler](https://github.com/slimphp/Slim/blob/4.15.3/Slim/Handlers/ErrorHandler.php), [Logger](https://github.com/slimphp/Slim/blob/4.15.3/Slim/Logger.php)).
@@ -34,7 +36,7 @@ Targets **Slim 4**. Its `php` constraint runs to `~8.6.0` from 4.16.0, so it ins
 ## Sources
 
 - Slim 4 docs: middleware, error handling, body parsing, routing middleware, current route, routing, response, DI, upgrade, web servers. <https://www.slimframework.com/docs/v4/> (raw text read from `slimphp/Slim-Website` `gh-pages` at `193ec4f`, 2026-09-30)
-- Slim 4.15.3 release and source (rules read at this tag on 2026-09-30; 4.16.0 is latest on 2026-12-03 and Slim 5 still has no release, per [Packagist](https://packagist.org/packages/slim/slim)): <https://github.com/slimphp/Slim/releases/tag/4.15.3>, <https://github.com/slimphp/Slim/tree/4.15.3/Slim>
+- Slim 4.15.3 release and source (rules read at this tag on 2026-09-30; release notes through 4.16.1, released 2026-12-04, checked for rule changes, and Slim 5 still has no release, per [Packagist](https://packagist.org/packages/slim/slim)): <https://github.com/slimphp/Slim/releases/tag/4.15.3>, <https://github.com/slimphp/Slim/tree/4.15.3/Slim>
 - PHP-DI Slim bridge 3.4.1: <https://php-di.org/doc/frameworks/slim.html>, <https://github.com/PHP-DI/Slim-Bridge/blob/3.4.1/README.md>
 - `Closure::bindTo`: <https://www.php.net/manual/en/closure.bindto.php>
 - PSR-17 `createResponse()` default: <https://www.php-fig.org/psr/psr-17/>

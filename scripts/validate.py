@@ -14,7 +14,9 @@ Checks:
     past 100 lines; the Cursor rule and agents name only references that exist;
   * SKILL.md / agent / command frontmatter — required keys, and ``name`` matching the
     directory/filename. Agents MUST declare ``tools:`` (never ``allowed-tools:``, which
-    Claude Code silently ignores so the agent inherits *all* tools — flagged as an error).
+    Claude Code silently ignores so the agent inherits *all* tools — flagged as an error);
+  * each ``/php-lint-setup`` config block equals its top-level ``references/`` file, apart from
+    the reference's leading doc comment.
 
 This plugin has no MCP backend, so there is intentionally no ``.mcp.json`` check.
 
@@ -273,6 +275,37 @@ def main():
     validate_md_components("commands", require_name=False)
     validate_rules()
     validate_reference_mentions()
+    validate_lint_setup_blocks()
+
+
+# The /php-lint-setup skill writes these files from fenced blocks in its body. Each block must
+# equal the shipped reference config once the reference's leading /** ... */ comment is dropped.
+LINT_SETUP_BLOCKS = (
+    ("## `.php-cs-fixer.php`", "php", "references/php-cs-fixer.php"),
+    ("## `phpstan.neon`", "neon", "references/phpstan.neon"),
+    ("## `rector.php`", "php", "references/rector.php"),
+)
+
+
+def validate_lint_setup_blocks():
+    skill = ROOT / "skills" / "php-lint-setup" / "SKILL.md"
+    if not skill.is_file():
+        return
+    body = skill.read_text()
+    for heading, lang, ref in LINT_SETUP_BLOCKS:
+        ref_path = ROOT / ref
+        if not ref_path.is_file():
+            err(f"{ref}: missing (php-lint-setup mirrors it)")
+            continue
+        start = body.find(heading)
+        m = re.search(rf"^```{lang}\n(.*?)^```$", body[start:], re.DOTALL | re.MULTILINE) if start >= 0 else None
+        if not m:
+            err(f"skills/php-lint-setup/SKILL.md: no ```{lang} block under '{heading}'")
+            continue
+        shipped = re.sub(r"/\*\*.*?\*/\n\n", "", ref_path.read_text(), count=1, flags=re.DOTALL)
+        if m.group(1).strip() != shipped.strip():
+            err(f"skills/php-lint-setup/SKILL.md: the block under '{heading}' differs from {ref} "
+                f"(comments aside); keep the two in sync")
 
 
 if __name__ == "__main__":

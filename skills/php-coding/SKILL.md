@@ -1,6 +1,6 @@
 ---
 name: php-coding
-description: This skill should be used whenever a task writes, reviews, edits, refactors, or debugs PHP, including a pasted snippet, a .php file, a PHPUnit test, composer.json, or a question that mentions PHPStan or php-cs-fixer, even when the user does not mention standards, for example "review this method", "write a PHPUnit test", "add a Guzzle client", or "can we add a method to this interface". PHP 8.4 and later with 8.5 as hints, PER Coding Style 3.1 through php-cs-fixer @PER-CS, PHPStan level 8, PHPUnit 12. It routes each change to a command to run and a reference to read, covering style, idioms (types, comparisons, exceptions, enums), testing, security, public-API compatibility, the PSR interfaces (PSR-3, 6, 7, 11, 14, 15, 16, 17, 18, 20), Guzzle, Monolog, OpenTelemetry, Slim 4, and standalone Symfony components (Console, Process, Yaml, HttpFoundation, EventDispatcher, Cache, Dotenv). Not for Laravel framework code (Laravel Boost covers it), full-stack Symfony configuration, WordPress, Drupal, or Pest.
+description: This skill should be used whenever a task writes, reviews, refactors, or debugs PHP, including a pasted snippet, a .php file, a PHPUnit test, composer.json, or a question about PHPStan or php-cs-fixer, even when the user does not mention standards, for example "review this method", "add a Guzzle client", or "can we add a method to this interface". PHP 8.4+ (8.5 and 8.6 as hints), PER Coding Style 3.1, PHPStan level 8, PHPUnit 12. It routes each change to a command to run and a reference to read, covering style, idioms (types, comparisons, exceptions, enums), testing, security, public-API compatibility, the PSR interfaces (PSR-3, 6, 7, 11, 14, 15, 16, 17, 18, 20), Guzzle, Monolog, OpenTelemetry, Slim 4, standalone Symfony components (Console, Process, Yaml, HttpFoundation, EventDispatcher, Cache, Dotenv), and where a Laravel app's Pint, Larastan, and Pest override these defaults. Not for Laravel framework idioms (Laravel Boost), full-stack Symfony configuration, WordPress, Drupal, or writing Pest tests.
 ---
 
 # php-coding — PHP standards index
@@ -15,7 +15,7 @@ Map every concern the change touches to a row below. Read each mapped reference 
 | The change touches | Run | Read |
 |---|---|---|
 | layout, naming, line length, side effects in a declaring file, `switch` or closure or array formatting | `vendor/bin/php-cs-fixer fix --dry-run --diff` | [style.md](references/style.md) |
-| a type, `mixed`, a union, `never`, an array shape, a generic, `==`, `in_array()`, `json_decode()`, `throw` or `catch`, an enum or its `from()`, `readonly`, a date, `match` or `switch`, `#[\Override]`, an 8.4, 8.5 or 8.6 feature | `vendor/bin/phpstan analyse` | [idioms.md](references/idioms.md) |
+| a type, `mixed`, a `@phpstan-ignore` or the baseline, a union, `never`, an array shape, a generic, `==`, `in_array()`, `json_decode()`, `throw` or `catch`, an enum or its `from()`, `readonly`, a date, `match` or `switch`, `#[\Override]`, an 8.4, 8.5 or 8.6 feature | `vendor/bin/phpstan analyse` | [idioms.md](references/idioms.md) |
 | a test, a data provider, a coverage attribute, a fixture, a mock or stub, a guard that rejects input | `vendor/bin/phpunit` | [testing.md](references/testing.md) |
 | a public or protected class, interface, method signature, property, or constant that other packages use | `vendor/bin/roave-backward-compatibility-check` | [compatibility.md](references/compatibility.md) |
 | SQL, HTML output, passwords, tokens, `unserialize`, shell commands, file paths or URLs from input, XML, sessions | `composer audit` | [security.md](references/security.md) |
@@ -25,9 +25,17 @@ Map every concern the change touches to a row below. Read each mapped reference 
 | `OpenTelemetry\` | none | [opentelemetry.md](references/opentelemetry.md) |
 | a Slim 4 app: `Slim\`, `AppFactory`, the PHP-DI bridge, route and middleware setup | none | [slim.md](references/slim.md) |
 | a Symfony component used on its own: Console, Process, Yaml, HttpFoundation, EventDispatcher, Cache, Dotenv | none | [symfony-components.md](references/symfony-components.md) |
+| a Laravel app: `laravel/framework`, `artisan`, `pint.json`, Larastan, `tests/Pest.php` | `vendor/bin/pint --test` | [laravel.md](references/laravel.md) |
 | `.php-cs-fixer.php`, `phpstan.neon`, `rector.php` | none | run `/php-lint-setup` |
 
-The session-start hook names the library references that match `composer.json`. A subagent does not inherit loaded skills, so an orchestrator puts this table, or the references to read, into every implementer and reviewer brief.
+The session-start hook names the library references that match `composer.json`. A subagent does not inherit loaded skills, so an orchestrator puts this table, or the references to read, into every implementer and reviewer brief. On Claude Code the brief names `php-coding:php-coding`; on Cursor, which has no Skill tool, it gives the absolute path of this `SKILL.md` in the plugin install, which the session-start line prints.
+
+## Symbol questions
+
+Where a class, interface, method, or function is defined, who uses it, and who implements it: ask a language server, not `grep`. `grep` matches the name, so it cannot tell `$order->save()` from `$user->save()`.
+
+- **With the `LSP` tool** (the official `php-lsp` plugin runs Intelephense, `npm i -g intelephense`): `workspaceSymbol` finds the definition, then `findReferences` on it lists every use. Intelephense's free tier covers definition, references, symbols, and hover; find-all-implementations, type hierarchy, and rename need a licence ([features](https://intelephense.com/)). Without one, `findReferences` on an interface lists the classes that name it in `implements` or `extends`; a class that inherits it from a parent class is one more `findReferences` on that parent.
+- **Without a language server**, or in a subagent that has none: `grep -rnE 'implements[^{]*\b<Name>\b|extends[^{]*\b<Name>\b' src tests`, and say that the answer came from `grep`.
 
 ## Minimum checklist
 
