@@ -9,6 +9,8 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-07
+
 ### Added
 - Skills: `idioms.md` gains `## Newer in PHP 8.6 (hints)` with the 8.6 idioms and deprecations.
 - Skills: `security.md` notes the PHP 8.6 session defaults.
